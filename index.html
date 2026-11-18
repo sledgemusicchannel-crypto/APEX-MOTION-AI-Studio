@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>APEX MOTION AI Studio | Movie & Music Video Prompt Creator</title>
+  <title id="page-title">APEX MOTION AI Studio | Movie & Music Video Prompt Creator</title>
   
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -68,17 +68,24 @@
             <span class="truncate">APEX MOTION AI Studio</span>
             <span class="text-[10px] font-semibold px-2 py-0.5 bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 rounded-full shrink-0">v2.1</span>
           </h1>
-          <p class="text-[11px] text-gray-400 truncate">AI Movie, Music Video Prompt & Creator Suite</p>
+          <p id="header-subtitle" class="text-[11px] text-gray-400 truncate">AI Movie, Music Video Prompt & Creator Suite</p>
         </div>
       </div>
       <div class="flex items-center space-x-1.5 shrink-0">
+        <select id="lang-select" onchange="changeLanguage(this.value)" aria-label="Language" class="bg-slate-800 border border-slate-700 text-gray-200 rounded-lg px-2 py-2 text-xs font-medium focus:outline-none focus:border-indigo-500 cursor-pointer">
+          <option value="en">EN</option>
+          <option value="vi">VI</option>
+          <option value="zh">中文</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+        </select>
         <button type="button" onclick="generateAndDownloadAppIcon()" title="Download 512x512 PNG App Icon for WebIntoApps" class="px-2.5 py-2 bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 rounded-lg text-xs font-medium flex items-center gap-1.5 transition">
           <i class="fa-solid fa-icons"></i>
-          <span class="hidden sm:inline">512x512 Icon</span>
+          <span id="btn-icon-text" class="hidden sm:inline">512x512 Icon</span>
         </button>
         <button type="button" onclick="exportAllDraftsJson()" title="Backup All Drafts" class="p-2 bg-slate-800 hover:bg-slate-700 text-gray-300 rounded-lg text-xs flex items-center gap-1.5 transition">
           <i class="fa-solid fa-download"></i>
-          <span class="hidden md:inline">Backup</span>
+          <span id="btn-backup-text" class="hidden md:inline">Backup</span>
         </button>
       </div>
     </div>
@@ -91,35 +98,35 @@
     <div class="flex space-x-2 border-b border-slate-800 overflow-x-auto pb-2 custom-scrollbar">
       <button type="button" onclick="switchTab('motion')" id="tab-motion" class="tab-btn px-3.5 py-2.5 rounded-lg font-medium text-xs md:text-sm flex items-center space-x-2 bg-indigo-600 text-white shrink-0 shadow-md transition">
         <i class="fa-solid fa-film text-amber-300"></i>
-        <span>Movie & MV Studio</span>
+        <span id="nav-motion">Movie & MV Studio</span>
       </button>
       <button type="button" onclick="switchTab('songwriter')" id="tab-songwriter" class="tab-btn px-3.5 py-2.5 rounded-lg font-medium text-xs md:text-sm flex items-center space-x-2 bg-slate-800 text-gray-400 hover:text-white shrink-0 transition">
         <i class="fa-solid fa-music text-pink-400"></i>
-        <span>Song Writer</span>
+        <span id="nav-songwriter">Song Writer</span>
       </button>
       <button type="button" onclick="switchTab('story')" id="tab-story" class="tab-btn px-3.5 py-2.5 rounded-lg font-medium text-xs md:text-sm flex items-center space-x-2 bg-slate-800 text-gray-400 hover:text-white shrink-0 transition">
         <i class="fa-solid fa-feather-pointed text-purple-400"></i>
-        <span>Story & Script</span>
+        <span id="nav-story">Story & Script</span>
       </button>
       <button type="button" onclick="switchTab('thumbnail')" id="tab-thumbnail" class="tab-btn px-3.5 py-2.5 rounded-lg font-medium text-xs md:text-sm flex items-center space-x-2 bg-slate-800 text-gray-400 hover:text-white shrink-0 transition">
         <i class="fa-solid fa-image text-amber-400"></i>
-        <span>Thumbnail Studio</span>
+        <span id="nav-thumbnail">Thumbnail Studio</span>
       </button>
       <button type="button" onclick="switchTab('seo')" id="tab-seo" class="tab-btn px-3.5 py-2.5 rounded-lg font-medium text-xs md:text-sm flex items-center space-x-2 bg-slate-800 text-gray-400 hover:text-white shrink-0 transition">
         <i class="fa-solid fa-chart-line text-emerald-400"></i>
-        <span>SEO Engine</span>
+        <span id="nav-seo">SEO Engine</span>
       </button>
       <button type="button" onclick="switchTab('audit')" id="tab-audit" class="tab-btn px-3.5 py-2.5 rounded-lg font-medium text-xs md:text-sm flex items-center space-x-2 bg-slate-800 text-gray-400 hover:text-white shrink-0 transition">
         <i class="fa-solid fa-bullseye text-cyan-400"></i>
-        <span>Growth Auditor</span>
+        <span id="nav-audit">Growth Auditor</span>
       </button>
       <button type="button" onclick="switchTab('hooks')" id="tab-hooks" class="tab-btn px-3.5 py-2.5 rounded-lg font-medium text-xs md:text-sm flex items-center space-x-2 bg-slate-800 text-gray-400 hover:text-white shrink-0 transition">
         <i class="fa-solid fa-fire text-amber-400"></i>
-        <span>Viral Hooks</span>
+        <span id="nav-hooks">Viral Hooks</span>
       </button>
       <button type="button" onclick="switchTab('drafts')" id="tab-drafts" class="tab-btn px-3.5 py-2.5 rounded-lg font-medium text-xs md:text-sm flex items-center space-x-2 bg-slate-800 text-gray-400 hover:text-white shrink-0 transition">
         <i class="fa-solid fa-bookmark text-amber-400"></i>
-        <span>Saved (<span id="draft-count">0</span>)</span>
+        <span><span id="nav-drafts">Saved</span> (<span id="draft-count">0</span>)</span>
       </button>
     </div>
 
@@ -130,17 +137,17 @@
           <div>
             <h2 class="text-base md:text-lg font-semibold text-white flex items-center gap-2">
               <i class="fa-solid fa-film text-amber-400"></i>
-              AI Movie & Music Video Prompt Studio
+              <span id="motion-heading">AI Movie & Music Video Prompt Studio</span>
             </h2>
-            <p class="text-xs text-gray-400">Generate Pippit / Kling-ready scene-by-scene visual prompts from your movie script, song lyrics, or audio file.</p>
+            <p id="motion-subheading" class="text-xs text-gray-400">Generate Pippit / Kling-ready scene-by-scene visual prompts from your movie script, song lyrics, or audio file.</p>
           </div>
           <!-- Mode Switcher (Mobile Touch & Click Fixed) -->
           <div class="flex bg-slate-950 p-1 rounded-xl border border-slate-800 shrink-0 relative z-10">
             <button type="button" id="mode-btn-mv" onclick="setMotionMode('mv')" class="flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition cursor-pointer">
-              <i class="fa-solid fa-music mr-1"></i> Music Video
+              <i class="fa-solid fa-music mr-1"></i> <span id="mode-mv-label">Music Video</span>
             </button>
             <button type="button" id="mode-btn-movie" onclick="setMotionMode('movie')" class="flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs font-semibold text-gray-400 hover:text-white transition cursor-pointer">
-              <i class="fa-solid fa-video mr-1"></i> AI Movie
+              <i class="fa-solid fa-video mr-1"></i> <span id="mode-movie-label">AI Movie</span>
             </button>
           </div>
         </div>
@@ -150,7 +157,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <label for="mv-audio-file" class="text-xs font-semibold text-indigo-300 flex items-center gap-2 cursor-pointer">
               <i class="fa-solid fa-file-audio text-base text-pink-400"></i>
-              <span>Load Music File (.MP3, .WAV, .M4A) to Auto-Sync Scene Timestamps</span>
+              <span id="mv-audio-label">Load Music File (.MP3, .WAV, .M4A) to Auto-Sync Scene Timestamps</span>
             </label>
             <input type="file" id="mv-audio-file" accept="audio/*" onchange="handleAudioUpload(event)" class="text-xs text-gray-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-600 file:text-white hover:file:bg-indigo-700 cursor-pointer" />
           </div>
@@ -160,11 +167,11 @@
         <!-- Visual Controls -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div>
-            <label id="motion-title-label" class="block text-xs font-semibold text-gray-300 mb-1">Title / Track Name</label>
+            <label id="motion-title-label" class="block text-xs font-semibold text-gray-300 mb-1">Song / Track Name</label>
             <input type="text" id="motion-title" placeholder="e.g. Midnight Neon Dreams" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-gray-100 focus:outline-none focus:border-indigo-500">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-gray-300 mb-1">Visual Style (Kling / Pippit)</label>
+            <label id="motion-style-label" class="block text-xs font-semibold text-gray-300 mb-1">Visual Style (Kling / Pippit)</label>
             <select id="motion-style" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-gray-100 focus:outline-none focus:border-indigo-500">
               <option value="Cinematic 35mm Film, anamorphic lens flare, moody shadows, 4K hyper-realistic">Cinematic 35mm Film (Realistic)</option>
               <option value="Cyberpunk neon night, rain-slicked streets, volumetric fog, Unreal Engine 5">Cyberpunk / Neon Music Video</option>
@@ -174,7 +181,7 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-gray-300 mb-1">Camera Motion</label>
+            <label id="motion-camera-label" class="block text-xs font-semibold text-gray-300 mb-1">Camera Motion</label>
             <select id="motion-camera" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-gray-100 focus:outline-none focus:border-indigo-500">
               <option value="Dynamic FPV drone sweep + smooth dolly push-in">Dynamic Drone + Dolly Push</option>
               <option value="Slow-motion 120fps tracking shot following main subject">Slow-Mo Subject Tracking</option>
@@ -183,7 +190,7 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-gray-300 mb-1">Aspect Ratio & Pacing</label>
+            <label id="motion-ratio-label" class="block text-xs font-semibold text-gray-300 mb-1">Aspect Ratio & Pacing</label>
             <select id="motion-ratio" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-gray-100 focus:outline-none focus:border-indigo-500">
               <option value="16:9 Widescreen (YouTube / Cinema)">16:9 Widescreen (Movie / MV)</option>
               <option value="9:16 Vertical (TikTok / Reels / Shorts)">9:16 Vertical (Reels / TikTok)</option>
@@ -202,22 +209,22 @@
         </div>
 
         <button type="button" onclick="generateMotionPrompts()" class="w-full py-3 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold rounded-xl text-xs md:text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/25">
-          <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Scene-by-Scene AI Video Prompts
+          <i class="fa-solid fa-wand-magic-sparkles"></i> <span id="btn-generate-motion">Generate Scene-by-Scene AI Video Prompts</span>
         </button>
 
         <!-- Output with Dedicated Copy Tab Bar -->
         <div class="bg-slate-950 border border-slate-800 rounded-xl overflow-hidden">
           <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900 px-3.5 py-2.5 border-b border-slate-800">
             <div class="flex items-center gap-2">
-              <span class="text-xs font-bold text-amber-400"><i class="fa-solid fa-terminal mr-1"></i> Prompt Output</span>
+              <span class="text-xs font-bold text-amber-400"><i class="fa-solid fa-terminal mr-1"></i> <span id="motion-output-header">Prompt Output</span></span>
               <span id="motion-scene-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-gray-300">0 Scenes</span>
             </div>
             <div class="flex items-center gap-2">
               <button type="button" onclick="copyToClipboard('motion-output')" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 transition shadow">
-                <i class="fa-regular fa-copy"></i> Copy All Prompts
+                <i class="fa-regular fa-copy"></i> <span id="btn-copy-all-prompts">Copy All Prompts</span>
               </button>
               <button type="button" onclick="saveMotionAsDraft()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-gray-200 rounded-lg text-xs font-medium transition">
-                Save Draft
+                <span id="btn-save-motion-draft">Save Draft</span>
               </button>
             </div>
           </div>
@@ -232,18 +239,18 @@
         <div>
           <h2 class="text-base md:text-lg font-semibold text-white flex items-center gap-2">
             <i class="fa-solid fa-music text-pink-400"></i>
-            Professional Song & Lyric Writer
+            <span id="song-heading">Professional Song & Lyric Writer</span>
           </h2>
-          <p class="text-xs text-gray-400">Write radio-ready verses, choruses, and bridges—then send them directly to the Music Video Studio.</p>
+          <p id="song-subheading" class="text-xs text-gray-400">Write radio-ready verses, choruses, and bridges—then send them directly to the Music Video Studio.</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-gray-300 mb-1">Song Theme / Vibe</label>
+            <label id="song-theme-label" class="block text-xs font-semibold text-gray-300 mb-1">Song Theme / Vibe</label>
             <input type="text" id="song-theme" placeholder="e.g. Grinding for success, late night city drive..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-gray-100 focus:outline-none focus:border-indigo-500">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-gray-300 mb-1">Musical Genre</label>
+            <label id="song-genre-label" class="block text-xs font-semibold text-gray-300 mb-1">Musical Genre</label>
             <select id="song-genre" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-gray-100 focus:outline-none focus:border-indigo-500">
               <option value="hiphop">Hip-Hop / Rap (Punchlines & Flow)</option>
               <option value="pop">Pop Anthem (Catchy Hook)</option>
@@ -254,24 +261,24 @@
         </div>
 
         <button type="button" onclick="generateSongLyrics()" class="w-full py-3 bg-pink-600 hover:bg-pink-700 text-white font-semibold rounded-xl text-xs md:text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-pink-600/20">
-          <i class="fa-solid fa-microphone-lines"></i> Generate Song Lyrics
+          <i class="fa-solid fa-microphone-lines"></i> <span id="btn-generate-song">Generate Song Lyrics</span>
         </button>
 
         <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3">
           <div class="flex flex-wrap justify-between items-center gap-2">
-            <span class="text-xs text-gray-400">Generated Lyrics Output</span>
+            <span id="song-output-label" class="text-xs text-gray-400">Generated Lyrics Output</span>
             <div class="flex gap-2">
               <button type="button" onclick="sendLyricsToMotionStudio()" class="px-3 py-1.5 bg-amber-600 hover:bg-amber-500 text-white rounded-lg text-xs font-semibold transition">
-                <i class="fa-solid fa-film mr-1"></i> Send to MV Studio
+                <i class="fa-solid fa-film mr-1"></i> <span id="btn-send-mv">Send to MV Studio</span>
               </button>
               <button type="button" onclick="copyToClipboard('song-output')" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-pink-300 rounded-lg text-xs font-medium transition">
-                <i class="fa-regular fa-copy"></i> Copy
+                <i class="fa-regular fa-copy"></i> <span class="lbl-copy">Copy</span>
               </button>
             </div>
           </div>
           <textarea id="song-output" rows="8" class="w-full bg-transparent text-xs md:text-sm text-gray-200 focus:outline-none resize-none custom-scrollbar" placeholder="Your song lyrics will appear here..."></textarea>
           <div class="flex justify-end pt-2 border-t border-slate-800">
-            <button type="button" onclick="saveSongAsDraft()" class="px-4 py-2 bg-indigo-600 text-white rounded-xl text-xs font-medium hover:bg-indigo-700 transition">Save as Draft</button>
+            <button type="button" onclick="saveSongAsDraft()" class="px-4 py-2 bg-indigo-600 text-white rounded-xl text-xs font-medium hover:bg-indigo-700 transition lbl-save-draft">Save as Draft</button>
           </div>
         </div>
       </div>
@@ -283,18 +290,18 @@
         <div>
           <h2 class="text-base md:text-lg font-semibold text-white flex items-center gap-2">
             <i class="fa-solid fa-feather-pointed text-purple-400"></i>
-            AI Story & Movie Script Writer
+            <span id="story-heading">AI Story & Movie Script Writer</span>
           </h2>
-          <p class="text-xs text-gray-400">Write gripping narrative stories, motivational scripts, or cinematic video outlines instantly.</p>
+          <p id="story-subheading" class="text-xs text-gray-400">Write gripping narrative stories, motivational scripts, or cinematic video outlines instantly.</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-gray-300 mb-1">Story Topic / Core Premise</label>
+            <label id="story-topic-label" class="block text-xs font-semibold text-gray-300 mb-1">Story Topic / Core Premise</label>
             <input type="text" id="story-topic" placeholder="e.g. A lone pilot discovers a signal from deep space..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-gray-100 focus:outline-none focus:border-indigo-500">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-gray-300 mb-1">Genre / Style</label>
+            <label id="story-genre-label" class="block text-xs font-semibold text-gray-300 mb-1">Genre / Style</label>
             <select id="story-genre" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-gray-100 focus:outline-none focus:border-indigo-500">
               <option value="scifi">Sci-Fi / Thriller Movie</option>
               <option value="motivational">Motivational & Philosophical</option>
@@ -305,24 +312,24 @@
         </div>
 
         <button type="button" onclick="generateAiStory()" class="w-full py-3 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-xl text-xs md:text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-purple-600/20">
-          <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Full Story & Script
+          <i class="fa-solid fa-wand-magic-sparkles"></i> <span id="btn-generate-story">Generate Full Story & Script</span>
         </button>
 
         <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3">
           <div class="flex flex-wrap justify-between items-center gap-2">
-            <span class="text-xs text-gray-400">Generated Narrative Output</span>
+            <span id="story-output-label" class="text-xs text-gray-400">Generated Narrative Output</span>
             <div class="flex gap-2">
               <button type="button" onclick="sendStoryToMotionStudio()" class="px-3 py-1.5 bg-amber-600 hover:bg-amber-500 text-white rounded-lg text-xs font-semibold transition">
-                <i class="fa-solid fa-film mr-1"></i> Send to Movie Studio
+                <i class="fa-solid fa-film mr-1"></i> <span id="btn-send-movie">Send to Movie Studio</span>
               </button>
               <button type="button" onclick="copyToClipboard('story-output')" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-purple-300 rounded-lg text-xs font-medium transition">
-                <i class="fa-regular fa-copy"></i> Copy
+                <i class="fa-regular fa-copy"></i> <span class="lbl-copy">Copy</span>
               </button>
             </div>
           </div>
           <textarea id="story-output" rows="8" class="w-full bg-transparent text-xs md:text-sm text-gray-200 focus:outline-none resize-none custom-scrollbar" placeholder="Your generated story or movie script will appear here..."></textarea>
           <div class="flex justify-end pt-2 border-t border-slate-800">
-            <button type="button" onclick="saveStoryAsDraft()" class="px-4 py-2 bg-indigo-600 text-white rounded-xl text-xs font-medium hover:bg-indigo-700 transition">Save as Draft</button>
+            <button type="button" onclick="saveStoryAsDraft()" class="px-4 py-2 bg-indigo-600 text-white rounded-xl text-xs font-medium hover:bg-indigo-700 transition lbl-save-draft">Save as Draft</button>
           </div>
         </div>
       </div>
@@ -334,22 +341,22 @@
         <div>
           <h2 class="text-base md:text-lg font-semibold text-white flex items-center gap-2">
             <i class="fa-solid fa-image text-amber-400"></i>
-            Canvas Thumbnail Studio (JPEG / PNG Export)
+            <span id="thumb-heading">Canvas Thumbnail Studio (JPEG / PNG Export)</span>
           </h2>
-          <p class="text-xs text-gray-400">Design high-CTR thumbnails and download them directly to your device.</p>
+          <p id="thumb-subheading" class="text-xs text-gray-400">Design high-CTR thumbnails and download them directly to your device.</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-gray-300 mb-1">Main Thumbnail Text</label>
+            <label id="thumb-main-label" class="block text-xs font-semibold text-gray-300 mb-1">Main Thumbnail Text</label>
             <input type="text" id="thumb-main-text" value="OFFICIAL MV" oninput="drawThumbnail()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-gray-100 focus:outline-none focus:border-indigo-500">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-gray-300 mb-1">Subtitle / Secondary Text</label>
+            <label id="thumb-sub-label" class="block text-xs font-semibold text-gray-300 mb-1">Subtitle / Secondary Text</label>
             <input type="text" id="thumb-sub-text" value="4K CINEMATIC PREMIERE" oninput="drawThumbnail()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-gray-100 focus:outline-none focus:border-indigo-500">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-gray-300 mb-1">Background Gradient Theme</label>
+            <label id="thumb-theme-label" class="block text-xs font-semibold text-gray-300 mb-1">Background Gradient Theme</label>
             <select id="thumb-bg-theme" onchange="drawThumbnail()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-gray-100 focus:outline-none focus:border-indigo-500">
               <option value="cyber">Cyberpunk Cyan/Purple</option>
               <option value="fire">Fire & Electric Orange/Red</option>
@@ -358,7 +365,7 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-gray-300 mb-1">Badge / Accent Tag</label>
+            <label id="thumb-badge-label" class="block text-xs font-semibold text-gray-300 mb-1">Badge / Accent Tag</label>
             <input type="text" id="thumb-badge" value="APEX MOTION" oninput="drawThumbnail()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-gray-100 focus:outline-none focus:border-indigo-500">
           </div>
         </div>
@@ -370,10 +377,10 @@
 
           <div class="flex flex-wrap gap-2 w-full max-w-xl justify-center">
             <button type="button" onclick="downloadThumbnail('jpeg')" class="flex-1 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl text-xs transition flex items-center justify-center gap-2 shadow-lg">
-              <i class="fa-solid fa-download"></i> Download JPEG
+              <i class="fa-solid fa-download"></i> <span id="btn-dl-jpeg">Download JPEG</span>
             </button>
             <button type="button" onclick="downloadThumbnail('png')" class="flex-1 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl text-xs transition flex items-center justify-center gap-2 shadow-lg">
-              <i class="fa-solid fa-download"></i> Download PNG
+              <i class="fa-solid fa-download"></i> <span id="btn-dl-png">Download PNG</span>
             </button>
           </div>
         </div>
@@ -386,52 +393,52 @@
         <div>
           <h2 class="text-base md:text-lg font-semibold text-white flex items-center gap-2">
             <i class="fa-solid fa-chart-line text-emerald-400"></i>
-            Video & Music SEO Metadata Engine
+            <span id="seo-heading">Video & Music SEO Metadata Engine</span>
           </h2>
-          <p class="text-xs text-gray-400">Generate high-CTR titles, descriptions, and comma-separated tags.</p>
+          <p id="seo-subheading" class="text-xs text-gray-400">Generate high-CTR titles, descriptions, and comma-separated tags.</p>
         </div>
 
         <div class="flex flex-col sm:flex-row gap-2">
           <input type="text" id="seo-keyword-input" placeholder="e.g. AI Music Video 2026..." class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-xs sm:text-sm text-gray-100 focus:outline-none focus:border-indigo-500">
           <button type="button" onclick="runSeoAnalysis()" class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl text-xs md:text-sm transition flex items-center justify-center gap-2 shrink-0">
-            <i class="fa-solid fa-wand-magic-sparkles"></i> Generate SEO
+            <i class="fa-solid fa-wand-magic-sparkles"></i> <span id="btn-generate-seo">Generate SEO</span>
           </button>
         </div>
 
         <div id="seo-results-area" class="hidden space-y-4 pt-2">
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-center">
-              <span class="text-xs text-gray-400 block mb-1">Search Volume</span>
+              <span id="lbl-seo-vol" class="text-xs text-gray-400 block mb-1">Search Volume</span>
               <span id="metric-volume" class="text-base font-bold text-emerald-400">90/100 (High)</span>
             </div>
             <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-center">
-              <span class="text-xs text-gray-400 block mb-1">Competition</span>
+              <span id="lbl-seo-comp" class="text-xs text-gray-400 block mb-1">Competition</span>
               <span id="metric-competition" class="text-base font-bold text-amber-400">Medium</span>
             </div>
             <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-center">
-              <span class="text-xs text-gray-400 block mb-1">SEO Score</span>
+              <span id="lbl-seo-score" class="text-xs text-gray-400 block mb-1">SEO Score</span>
               <span id="metric-overall" class="text-base font-bold text-indigo-400">94/100</span>
             </div>
           </div>
 
           <div class="space-y-2">
-            <label class="block text-xs font-semibold text-gray-300">High-CTR Titles</label>
+            <label id="lbl-seo-titles" class="block text-xs font-semibold text-gray-300">High-CTR Titles</label>
             <div id="seo-titles-list" class="space-y-2"></div>
           </div>
 
           <div class="space-y-2">
             <div class="flex justify-between items-center">
-              <label class="block text-xs font-semibold text-gray-300">Optimized Description & Hashtags</label>
-              <button type="button" onclick="copyToClipboard('seo-desc-output')" class="text-xs text-indigo-400 hover:text-indigo-300"><i class="fa-regular fa-copy"></i> Copy</button>
+              <label id="lbl-seo-desc" class="block text-xs font-semibold text-gray-300">Optimized Description & Hashtags</label>
+              <button type="button" onclick="copyToClipboard('seo-desc-output')" class="text-xs text-indigo-400 hover:text-indigo-300"><i class="fa-regular fa-copy"></i> <span class="lbl-copy">Copy</span></button>
             </div>
             <textarea id="seo-desc-output" rows="4" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-gray-200 focus:outline-none resize-none custom-scrollbar"></textarea>
           </div>
 
           <div class="space-y-2">
-            <label class="block text-xs font-semibold text-gray-300">Comma-Separated Tags</label>
+            <label id="lbl-seo-tags" class="block text-xs font-semibold text-gray-300">Comma-Separated Tags</label>
             <div class="flex gap-2">
               <input type="text" id="seo-tags-output" readonly class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-gray-300">
-              <button type="button" onclick="copyToClipboard('seo-tags-output')" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs font-medium transition">Copy Tags</button>
+              <button type="button" onclick="copyToClipboard('seo-tags-output')" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs font-medium transition" id="btn-copy-tags">Copy Tags</button>
             </div>
           </div>
         </div>
@@ -444,9 +451,9 @@
         <div>
           <h2 class="text-base md:text-lg font-semibold text-white flex items-center gap-2">
             <i class="fa-solid fa-bullseye text-cyan-400"></i>
-            Social Channel Growth Auditor
+            <span id="audit-heading">Social Channel Growth Auditor</span>
           </h2>
-          <p class="text-xs text-gray-400">Enter your channel handle or URL for platform-specific algorithm checklists.</p>
+          <p id="audit-subheading" class="text-xs text-gray-400">Enter your channel handle or URL for platform-specific algorithm checklists.</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -465,22 +472,22 @@
         </div>
 
         <button type="button" onclick="runSocialAudit()" class="w-full py-3 bg-cyan-600 hover:bg-cyan-700 text-white font-semibold rounded-xl text-xs md:text-sm transition flex items-center justify-center gap-2">
-          <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Growth Strategy
+          <i class="fa-solid fa-wand-magic-sparkles"></i> <span id="btn-generate-audit">Generate Growth Strategy</span>
         </button>
 
         <div id="audit-results-box" class="hidden space-y-3 pt-2">
           <div class="bg-slate-950 border border-cyan-500/30 rounded-xl p-4 space-y-3">
             <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-              <h3 class="text-xs sm:text-sm font-bold text-cyan-400">Audit: <span id="audit-target-display" class="text-white"></span></h3>
-              <span class="text-[10px] px-2 py-0.5 bg-cyan-500/10 text-cyan-300 rounded-full font-semibold">Optimized</span>
+              <h3 class="text-xs sm:text-sm font-bold text-cyan-400"><span id="lbl-audit-prefix">Audit:</span> <span id="audit-target-display" class="text-white"></span></h3>
+              <span id="lbl-audit-badge" class="text-[10px] px-2 py-0.5 bg-cyan-500/10 text-cyan-300 rounded-full font-semibold">Optimized</span>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
               <div class="bg-slate-900 p-3 rounded-xl space-y-1">
-                <h4 class="font-bold text-amber-400">Algorithm Blueprint</h4>
+                <h4 id="lbl-audit-bp" class="font-bold text-amber-400">Algorithm Blueprint</h4>
                 <p id="audit-blueprint-text" class="text-gray-300"></p>
               </div>
               <div class="bg-slate-900 p-3 rounded-xl space-y-1">
-                <h4 class="font-bold text-emerald-400">Posting Schedule</h4>
+                <h4 id="lbl-audit-sched" class="font-bold text-emerald-400">Posting Schedule</h4>
                 <p id="audit-timing-text" class="text-gray-300"></p>
               </div>
             </div>
@@ -497,18 +504,18 @@
           <div>
             <h2 class="text-base md:text-lg font-semibold text-white flex items-center gap-2">
               <i class="fa-solid fa-fire text-amber-400"></i>
-              High-Retention Video Hooks
+              <span id="hooks-heading">High-Retention Video Hooks</span>
             </h2>
           </div>
           <input type="text" id="hook-search" oninput="renderHooks()" placeholder="Search hooks..." class="w-full md:w-56 bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-gray-200 focus:outline-none focus:border-indigo-500">
         </div>
         
         <div class="flex flex-wrap gap-2 mb-4">
-          <button type="button" onclick="filterHooks('all')" class="hook-cat-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 text-white">All</button>
-          <button type="button" onclick="filterHooks('curiosity')" class="hook-cat-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-gray-300">Curiosity</button>
-          <button type="button" onclick="filterHooks('story')" class="hook-cat-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-gray-300">Storytelling</button>
-          <button type="button" onclick="filterHooks('controversial')" class="hook-cat-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-gray-300">Controversial</button>
-          <button type="button" onclick="filterHooks('educational')" class="hook-cat-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-gray-300">Educational</button>
+          <button type="button" id="cat-all" onclick="filterHooks('all')" class="hook-cat-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 text-white">All</button>
+          <button type="button" id="cat-curiosity" onclick="filterHooks('curiosity')" class="hook-cat-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-gray-300">Curiosity</button>
+          <button type="button" id="cat-story" onclick="filterHooks('story')" class="hook-cat-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-gray-300">Storytelling</button>
+          <button type="button" id="cat-controversial" onclick="filterHooks('controversial')" class="hook-cat-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-gray-300">Controversial</button>
+          <button type="button" id="cat-educational" onclick="filterHooks('educational')" class="hook-cat-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-gray-300">Educational</button>
         </div>
 
         <div id="hooks-container" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
@@ -522,10 +529,10 @@
           <div>
             <h2 class="text-base md:text-lg font-semibold text-white flex items-center gap-2">
               <i class="fa-solid fa-bookmark text-amber-400"></i>
-              Saved Local Drafts
+              <span id="drafts-heading">Saved Local Drafts</span>
             </h2>
           </div>
-          <button type="button" onclick="clearAllDrafts()" class="text-xs text-red-400 hover:text-red-300 transition">Clear All</button>
+          <button type="button" id="btn-clear-drafts" onclick="clearAllDrafts()" class="text-xs text-red-400 hover:text-red-300 transition">Clear All</button>
         </div>
         <div id="drafts-list" class="space-y-3"></div>
       </div>
@@ -549,9 +556,524 @@
 
   <script>
     const STORAGE_KEY = 'apex_motion_ai_studio_v1';
+    const LANG_STORAGE_KEY = 'apex_motion_lang_v1';
+    let currentLang = 'en';
     let motionMode = 'mv';
     let uploadedAudioName = '';
     let uploadedAudioDuration = 0;
+
+    const i18n = {
+      en: {
+        headerSubtitle: 'AI Movie, Music Video Prompt & Creator Suite',
+        btnIcon: '512x512 Icon',
+        btnBackup: 'Backup',
+        navMotion: 'Movie & MV Studio',
+        navSongwriter: 'Song Writer',
+        navStory: 'Story & Script',
+        navThumbnail: 'Thumbnail Studio',
+        navSeo: 'SEO Engine',
+        navAudit: 'Growth Auditor',
+        navHooks: 'Viral Hooks',
+        navDrafts: 'Saved',
+        motionHeading: 'AI Movie & Music Video Prompt Studio',
+        motionSubheading: 'Generate Pippit / Kling-ready scene-by-scene visual prompts from your movie script, song lyrics, or audio file.',
+        modeMv: 'Music Video',
+        modeMovie: 'AI Movie',
+        mvAudioLabel: 'Load Music File (.MP3, .WAV, .M4A) to Auto-Sync Scene Timestamps',
+        titleLabelMv: 'Song / Track Name',
+        titleLabelMovie: 'Movie / Film Title',
+        styleLabel: 'Visual Style (Kling / Pippit)',
+        cameraLabel: 'Camera Motion',
+        ratioLabel: 'Aspect Ratio & Pacing',
+        inputLabelMv: 'Paste Song Lyrics (Each line or stanza generates a synced Music Video prompt)',
+        inputLabelMovie: 'Paste Movie Storyline or Scene Beats (Each line generates a cinematic scene prompt)',
+        sampleBtnMv: 'Insert Sample Lyrics',
+        sampleBtnMovie: 'Insert Sample Movie Script',
+        btnGenMotion: 'Generate Scene-by-Scene AI Video Prompts',
+        outputHeader: 'Prompt Output',
+        btnCopyAll: 'Copy All Prompts',
+        btnSaveDraft: 'Save Draft',
+        songHeading: 'Professional Song & Lyric Writer',
+        songSubheading: 'Write radio-ready verses, choruses, and bridges—then send them directly to the Music Video Studio.',
+        songThemeLabel: 'Song Theme / Vibe',
+        songGenreLabel: 'Musical Genre',
+        btnGenSong: 'Generate Song Lyrics',
+        songOutputLabel: 'Generated Lyrics Output',
+        btnSendMv: 'Send to MV Studio',
+        storyHeading: 'AI Story & Movie Script Writer',
+        storySubheading: 'Write gripping narrative stories, motivational scripts, or cinematic video outlines instantly.',
+        storyTopicLabel: 'Story Topic / Core Premise',
+        storyGenreLabel: 'Genre / Style',
+        btnGenStory: 'Generate Full Story & Script',
+        storyOutputLabel: 'Generated Narrative Output',
+        btnSendMovie: 'Send to Movie Studio',
+        thumbHeading: 'Canvas Thumbnail Studio (JPEG / PNG Export)',
+        thumbSubheading: 'Design high-CTR thumbnails and download them directly to your device.',
+        thumbMainLabel: 'Main Thumbnail Text',
+        thumbSubLabel: 'Subtitle / Secondary Text',
+        thumbThemeLabel: 'Background Gradient Theme',
+        thumbBadgeLabel: 'Badge / Accent Tag',
+        btnDlJpeg: 'Download JPEG',
+        btnDlPng: 'Download PNG',
+        seoHeading: 'Video & Music SEO Metadata Engine',
+        seoSubheading: 'Generate high-CTR titles, descriptions, and comma-separated tags.',
+        btnGenSeo: 'Generate SEO',
+        seoVol: 'Search Volume',
+        seoComp: 'Competition',
+        seoScore: 'SEO Score',
+        seoTitles: 'High-CTR Titles',
+        seoDesc: 'Optimized Description & Hashtags',
+        seoTags: 'Comma-Separated Tags',
+        btnCopyTags: 'Copy Tags',
+        auditHeading: 'Social Channel Growth Auditor',
+        auditSubheading: 'Enter your channel handle or URL for platform-specific algorithm checklists.',
+        btnGenAudit: 'Generate Growth Strategy',
+        auditPrefix: 'Audit:',
+        auditBadge: 'Optimized',
+        auditBp: 'Algorithm Blueprint',
+        auditSched: 'Posting Schedule',
+        hooksHeading: 'High-Retention Video Hooks',
+        catAll: 'All',
+        catCuriosity: 'Curiosity',
+        catStory: 'Storytelling',
+        catControversial: 'Controversial',
+        catEducational: 'Educational',
+        draftsHeading: 'Saved Local Drafts',
+        btnClearDrafts: 'Clear All',
+        noDrafts: 'No saved drafts yet.',
+        copy: 'Copy',
+        delete: 'Delete',
+        saveAsDraft: 'Save as Draft'
+      },
+      vi: {
+        headerSubtitle: 'Bộ Công Cụ Tạo Prompt Phim AI, MV Âm Nhạc & Sáng Tạo',
+        btnIcon: 'Biểu tượng 512x512',
+        btnBackup: 'Sao lưu',
+        navMotion: 'Studio Phim & MV',
+        navSongwriter: 'Sáng Tác Nhạc',
+        navStory: 'Truyện & Kịch Bản',
+        navThumbnail: 'Tạo Ảnh Bìa',
+        navSeo: 'Công Cụ SEO',
+        navAudit: 'Kiểm Tra Kênh',
+        navHooks: 'Câu Mở Đầu Viral',
+        navDrafts: 'Đã Lưu',
+        motionHeading: 'Studio Tạo Prompt Phim AI & MV Âm Nhạc',
+        motionSubheading: 'Tạo prompt cảnh quay chi tiết cho Pippit / Kling từ kịch bản phim, lời bài hát hoặc tệp âm thanh.',
+        modeMv: 'MV Âm Nhạc',
+        modeMovie: 'Phim AI',
+        mvAudioLabel: 'Tải Tệp Nhạc (.MP3, .WAV, .M4A) Để Đồng Bộ Thời Gian Cảnh Quay',
+        titleLabelMv: 'Tên Bài Hát / Bản Nhạc',
+        titleLabelMovie: 'Tên Phim / Tác Phẩm',
+        styleLabel: 'Phong Cách Hình Ảnh (Kling / Pippit)',
+        cameraLabel: 'Chuyển Động Máy Quay',
+        ratioLabel: 'Tỷ Lệ Khung Hình & Nhịp Độ',
+        inputLabelMv: 'Dán Lời Bài Hát (Mỗi dòng tạo một prompt cảnh MV đồng bộ)',
+        inputLabelMovie: 'Dán Cốt Truyện Hoặc Các Cảnh Phim (Mỗi dòng tạo một prompt điện ảnh)',
+        sampleBtnMv: 'Chèn Lời Bài Hát Mẫu',
+        sampleBtnMovie: 'Chèn Kịch Bản Phim Mẫu',
+        btnGenMotion: 'Tạo Prompt Video AI Từng Cảnh',
+        outputHeader: 'Kết Quả Prompt',
+        btnCopyAll: 'Sao Chép Tất Cả',
+        btnSaveDraft: 'Lưu Nháp',
+        songHeading: 'Trình Viết Lời Bài Hát Chuyên Nghiệp',
+        songSubheading: 'Viết lời nhạc, điệp khúc chuẩn phòng thu — sau đó gửi thẳng sang Studio MV.',
+        songThemeLabel: 'Chủ Đề / Cảm Hứng Bài Hát',
+        songGenreLabel: 'Thể Loại Âm Nhạc',
+        btnGenSong: 'Tạo Lời Bài Hát',
+        songOutputLabel: 'Lời Bài Hát Đã Tạo',
+        btnSendMv: 'Gửi Sang Studio MV',
+        storyHeading: 'Trình Viết Truyện & Kịch Bản Phim AI',
+        storySubheading: 'Viết truyện lôi cuốn, kịch bản truyền cảm hứng hoặc dàn ý video điện ảnh ngay lập tức.',
+        storyTopicLabel: 'Chủ Đề / Ý Tưởng Cốt Lõi',
+        storyGenreLabel: 'Thể Loại / Phong Cách',
+        btnGenStory: 'Tạo Truyện & Kịch Bản Đầy Đủ',
+        storyOutputLabel: 'Nội Dung Kịch Bản Đã Tạo',
+        btnSendMovie: 'Gửi Sang Studio Phim',
+        thumbHeading: 'Studio Thiết Kế Thumbnail (Xuất JPEG / PNG)',
+        thumbSubheading: 'Thiết kế ảnh bìa tỷ lệ nhấp cao và tải trực tiếp về thiết bị.',
+        thumbMainLabel: 'Chữ Chính Trên Thumbnail',
+        thumbSubLabel: 'Chữ Phụ / Tiêu Đề Nhỏ',
+        thumbThemeLabel: 'Chủ Đề Màu Nền Gradient',
+        thumbBadgeLabel: 'Nhãn / Thẻ Nổi Bật',
+        btnDlJpeg: 'Tải Ảnh JPEG',
+        btnDlPng: 'Tải Ảnh PNG',
+        seoHeading: 'Công Cụ Tối Ưu SEO Video & Âm Nhạc',
+        seoSubheading: 'Tạo tiêu đề thu hút, mô tả chuẩn SEO và thẻ từ khóa.',
+        btnGenSeo: 'Tạo Dữ Liệu SEO',
+        seoVol: 'Lượng Tìm Kiếm',
+        seoComp: 'Cạnh Tranh',
+        seoScore: 'Điểm SEO',
+        seoTitles: 'Tiêu Đề Tỷ Lệ Nhấp Cao',
+        seoDesc: 'Mô Tả Tối Ưu & Hashtags',
+        seoTags: 'Thẻ Từ Khóa (Cách Nhau Dấu Phẩy)',
+        btnCopyTags: 'Sao Chép Thẻ',
+        auditHeading: 'Trình Phân Tích Tăng Trưởng Kênh Xã Hội',
+        auditSubheading: 'Nhập tên kênh hoặc URL để nhận chiến lược thuật toán từng nền tảng.',
+        btnGenAudit: 'Tạo Chiến Lược Tăng Trưởng',
+        auditPrefix: 'Phân tích:',
+        auditBadge: 'Đã Tối Ưu',
+        auditBp: 'Chiến Lược Thuật Toán',
+        auditSched: 'Lịch Đăng Bài Tốt Nhất',
+        hooksHeading: 'Thư Viện Câu Mở Đầu Giữ Chân Người Xem',
+        catAll: 'Tất Cả',
+        catCuriosity: 'Gây Tò Mò',
+        catStory: 'Kể Chuyện',
+        catControversial: 'Gây Tranh Cãi',
+        catEducational: 'Giáo Dục',
+        draftsHeading: 'Bản Nháp Đã Lưu Cục Bộ',
+        btnClearDrafts: 'Xóa Tất Cả',
+        noDrafts: 'Chưa có bản nháp nào được lưu.',
+        copy: 'Sao chép',
+        delete: 'Xóa',
+        saveAsDraft: 'Lưu Thành Bản Nháp'
+      },
+      zh: {
+        headerSubtitle: 'AI电影、音乐视频提示词与创作者套件',
+        btnIcon: '512x512 图标',
+        btnBackup: '备份',
+        navMotion: '电影与MV工作室',
+        navSongwriter: '歌词创作',
+        navStory: '故事与剧本',
+        navThumbnail: '封面工作室',
+        navSeo: 'SEO引擎',
+        navAudit: '增长诊断',
+        navHooks: '爆款开头',
+        navDrafts: '已保存',
+        motionHeading: 'AI电影与音乐视频提示词工作室',
+        motionSubheading: '根据电影剧本、歌词或音频文件生成适用于 Pippit / Kling 的分镜视觉提示词。',
+        modeMv: '音乐视频 (MV)',
+        modeMovie: 'AI电影',
+        mvAudioLabel: '加载音乐文件 (.MP3, .WAV, .M4A) 自动同步场景时间戳',
+        titleLabelMv: '歌曲 / 曲目名称',
+        titleLabelMovie: '电影 / 影片标题',
+        styleLabel: '视觉风格 (Kling / Pippit)',
+        cameraLabel: '镜头运动',
+        ratioLabel: '画面比例与节奏',
+        inputLabelMv: '粘贴歌词（每行或每段生成同步的MV提示词）',
+        inputLabelMovie: '粘贴电影剧情或场景节拍（每行生成电影级场景提示词）',
+        sampleBtnMv: '插入示例歌词',
+        sampleBtnMovie: '插入示例电影剧本',
+        btnGenMotion: '生成逐场景AI视频提示词',
+        outputHeader: '提示词输出',
+        btnCopyAll: '复制全部提示词',
+        btnSaveDraft: '保存草稿',
+        songHeading: '专业歌曲与歌词创作器',
+        songSubheading: '创作主歌、副歌和桥段，并直接发送到音乐视频工作室。',
+        songThemeLabel: '歌曲主题 / 氛围',
+        songGenreLabel: '音乐流派',
+        btnGenSong: '生成歌词',
+        songOutputLabel: '生成的歌词输出',
+        btnSendMv: '发送到MV工作室',
+        storyHeading: 'AI故事与电影剧本作家',
+        storySubheading: '即时编写扣人心弦的故事、励志脚本或电影大纲。',
+        storyTopicLabel: '故事主题 / 核心前提',
+        storyGenreLabel: '类型 / 风格',
+        btnGenStory: '生成完整故事与剧本',
+        storyOutputLabel: '生成的叙事输出',
+        btnSendMovie: '发送到电影工作室',
+        thumbHeading: 'Canvas封面工作室 (JPEG / PNG 导出)',
+        thumbSubheading: '设计高点击率封面并直接下载到您的设备。',
+        thumbMainLabel: '主封面文字',
+        thumbSubLabel: '副标题 / 次要文字',
+        thumbThemeLabel: '背景渐变主题',
+        thumbBadgeLabel: '徽章 / 强调标签',
+        btnDlJpeg: '下载 JPEG',
+        btnDlPng: '下载 PNG',
+        seoHeading: '视频与音乐SEO元数据引擎',
+        seoSubheading: '生成高点击率标题、描述和逗号分隔标签。',
+        btnGenSeo: '生成SEO',
+        seoVol: '搜索量',
+        seoComp: '竞争度',
+        seoScore: 'SEO评分',
+        seoTitles: '高点击率标题',
+        seoDesc: '优化描述与话题标签',
+        seoTags: '逗号分隔标签',
+        btnCopyTags: '复制标签',
+        auditHeading: '社交频道增长诊断器',
+        auditSubheading: '输入您的频道账号或网址，获取平台专属算法清单。',
+        btnGenAudit: '生成增长策略',
+        auditPrefix: '诊断：',
+        auditBadge: '已优化',
+        auditBp: '算法蓝图',
+        auditSched: '发布时间表',
+        hooksHeading: '高留存视频开头钩子',
+        catAll: '全部',
+        catCuriosity: '好奇心',
+        catStory: '故事型',
+        catControversial: '争议型',
+        catEducational: '教学型',
+        draftsHeading: '本地保存的草稿',
+        btnClearDrafts: '清空全部',
+        noDrafts: '暂无保存的草稿。',
+        copy: '复制',
+        delete: '删除',
+        saveAsDraft: '保存为草稿'
+      },
+      ja: {
+        headerSubtitle: 'AI映画・MVプロンプト＆クリエイタースイート',
+        btnIcon: '512x512 アイコン',
+        btnBackup: 'バックアップ',
+        navMotion: '映画・MVスタジオ',
+        navSongwriter: '作詞スタジオ',
+        navStory: '物語・脚本',
+        navThumbnail: 'サムネイル作成',
+        navSeo: 'SEOエンジン',
+        navAudit: '成長分析',
+        navHooks: 'バズるフック',
+        navDrafts: '保存済み',
+        motionHeading: 'AI映画＆ミュージックビデオ プロンプトスタジオ',
+        motionSubheading: '脚本、歌詞、音声ファイルからPippit / Kling対応のシーン別映像プロンプトを生成します。',
+        modeMv: 'ミュージックビデオ',
+        modeMovie: 'AI映画',
+        mvAudioLabel: '音楽ファイル (.MP3, .WAV, .M4A) を読み込んでタイムスタンプを自動同期',
+        titleLabelMv: '曲名 / トラック名',
+        titleLabelMovie: '映画 / 作品タイトル',
+        styleLabel: '映像スタイル (Kling / Pippit)',
+        cameraLabel: 'カメラワーク',
+        ratioLabel: 'アスペクト比＆テンポ',
+        inputLabelMv: '歌詞を貼り付け（各行ごとに同期されたMVプロンプトを生成）',
+        inputLabelMovie: '映画のストーリーやシーン構成を貼り付け（各行ごとにシネマティックプロンプトを生成）',
+        sampleBtnMv: 'サンプル歌詞を挿入',
+        sampleBtnMovie: 'サンプル脚本を挿入',
+        btnGenMotion: 'シーン別AI動画プロンプトを生成',
+        outputHeader: 'プロンプト出力',
+        btnCopyAll: 'すべてコピー',
+        btnSaveDraft: '下書き保存',
+        songHeading: 'プロフェッショナル作詞ライター',
+        songSubheading: 'Aメロ・サビ・ブリッジを作成し、そのままMVスタジオへ送信できます。',
+        songThemeLabel: '曲のテーマ / 雰囲気',
+        songGenreLabel: '音楽ジャンル',
+        btnGenSong: '歌詞を生成',
+        songOutputLabel: '生成された歌詞',
+        btnSendMv: 'MVスタジオへ送る',
+        storyHeading: 'AIストーリー＆映画脚本ライター',
+        storySubheading: '魅力的な物語やモチベーション動画、映画の構成案を瞬時に作成します。',
+        storyTopicLabel: '物語のトピック / 設定',
+        storyGenreLabel: 'ジャンル / スタイル',
+        btnGenStory: 'ストーリーと脚本を生成',
+        storyOutputLabel: '生成された脚本',
+        btnSendMovie: '映画スタジオへ送る',
+        thumbHeading: 'Canvasサムネイルスタジオ (JPEG / PNG 出力)',
+        thumbSubheading: '高クリック率サムネイルをデザインして端末に直接ダウンロードします。',
+        thumbMainLabel: 'メインテキスト',
+        thumbSubLabel: 'サブタイトル',
+        thumbThemeLabel: '背景グラデーション',
+        thumbBadgeLabel: 'バッジ / タグ',
+        btnDlJpeg: 'JPEGダウンロード',
+        btnDlPng: 'PNGダウンロード',
+        seoHeading: '動画・音楽SEOメタデータエンジン',
+        seoSubheading: '高CTRタイトル、説明文、カンマ区切りタグを生成します。',
+        btnGenSeo: 'SEOを生成',
+        seoVol: '検索ボリューム',
+        seoComp: '競合性',
+        seoScore: 'SEOスコア',
+        seoTitles: '高CTRタイトル案',
+        seoDesc: '最適化された説明文＆ハッシュタグ',
+        seoTags: 'カンマ区切りタグ',
+        btnCopyTags: 'タグをコピー',
+        auditHeading: 'SNSチャンネル成長診断',
+        auditSubheading: 'チャンネルIDやURLを入力してプラットフォーム別の攻略法を表示します。',
+        btnGenAudit: '成長戦略を生成',
+        auditPrefix: '診断:',
+        auditBadge: '最適化済み',
+        auditBp: 'アルゴリズム戦略',
+        auditSched: '投稿スケジュール',
+        hooksHeading: '高維持率ビデオフック集',
+        catAll: 'すべて',
+        catCuriosity: '好奇心',
+        catStory: 'ストーリー',
+        catControversial: '議論・逆説',
+        catEducational: '解説・教育',
+        draftsHeading: '保存されたローカル下書き',
+        btnClearDrafts: 'すべて削除',
+        noDrafts: '保存された下書きはありません。',
+        copy: 'コピー',
+        delete: '削除',
+        saveAsDraft: '下書きとして保存'
+      },
+      ko: {
+        headerSubtitle: 'AI 영화, 뮤직비디오 프롬프트 및 크리에이터 스위트',
+        btnIcon: '512x512 아이콘',
+        btnBackup: '백업',
+        navMotion: '영화 & MV 스튜디오',
+        navSongwriter: '작사 스튜디오',
+        navStory: '스토리 & 대본',
+        navThumbnail: '썸네일 스튜디오',
+        navSeo: 'SEO 엔진',
+        navAudit: '채널 성장 진단',
+        navHooks: '바이럴 후크',
+        navDrafts: '저장됨',
+        motionHeading: 'AI 영화 & 뮤직비디오 프롬프트 스튜디오',
+        motionSubheading: '영화 대본, 노래 가사 또는 오디오 파일에서 Pippit / Kling용 장면별 시각 프롬프트를 생성합니다.',
+        modeMv: '뮤직비디오',
+        modeMovie: 'AI 영화',
+        mvAudioLabel: '음악 파일 (.MP3, .WAV, .M4A) 불러오기 (장면 타임스탬프 자동 동기화)',
+        titleLabelMv: '곡 / 트랙 이름',
+        titleLabelMovie: '영화 / 작품 제목',
+        styleLabel: '비주얼 스타일 (Kling / Pippit)',
+        cameraLabel: '카메라 무빙',
+        ratioLabel: '화면 비율 및 페이싱',
+        inputLabelMv: '가사 붙여넣기 (각 줄마다 동기화된 뮤직비디오 프롬프트 생성)',
+        inputLabelMovie: '영화 줄거리 또는 장면 구성 붙여넣기 (각 줄마다 시네마틱 프롬프트 생성)',
+        sampleBtnMv: '샘플 가사 삽입',
+        sampleBtnMovie: '샘플 영화 대본 삽입',
+        btnGenMotion: '장면별 AI 비디오 프롬프트 생성',
+        outputHeader: '프롬프트 출력',
+        btnCopyAll: '전체 프롬프트 복사',
+        btnSaveDraft: '초안 저장',
+        songHeading: '프로 작사 & 가사 생성기',
+        songSubheading: '벌스, 코러스, 브릿지를 작성하고 뮤직비디오 스튜디오로 바로 전송하세요.',
+        songThemeLabel: '노래 테마 / 분위기',
+        songGenreLabel: '음악 장르',
+        btnGenSong: '노래 가사 생성',
+        songOutputLabel: '생성된 가사 출력',
+        btnSendMv: 'MV 스튜디오로 전송',
+        storyHeading: 'AI 스토리 & 영화 대본 작가',
+        storySubheading: '몰입감 넘치는 이야기, 동기부여 대본 또는 시네마틱 영상 개요를 즉시 작성합니다.',
+        storyTopicLabel: '스토리 주제 / 핵심 설정',
+        storyGenreLabel: '장르 / 스타일',
+        btnGenStory: '전체 스토리 및 대본 생성',
+        storyOutputLabel: '생성된 내러티브 출력',
+        btnSendMovie: '영화 스튜디오로 전송',
+        thumbHeading: 'Canvas 썸네일 스튜디오 (JPEG / PNG 내보내기)',
+        thumbSubheading: '높은 클릭률의 썸네일을 디자인하고 기기에 직접 다운로드하세요.',
+        thumbMainLabel: '메인 썸네일 텍스트',
+        thumbSubLabel: '부제목 / 보조 텍스트',
+        thumbThemeLabel: '배경 그라데이션 테마',
+        thumbBadgeLabel: '배지 / 강조 태그',
+        btnDlJpeg: 'JPEG 다운로드',
+        btnDlPng: 'PNG 다운로드',
+        seoHeading: '비디오 & 음악 SEO 메타데이터 엔진',
+        seoSubheading: '높은 클릭률의 제목, 설명 및 쉼표로 구분된 태그를 생성합니다.',
+        btnGenSeo: 'SEO 생성',
+        seoVol: '검색량',
+        seoComp: '경쟁도',
+        seoScore: 'SEO 점수',
+        seoTitles: '고효율 추천 제목',
+        seoDesc: '최적화된 설명 및 해시태그',
+        seoTags: '쉼표로 구분된 태그',
+        btnCopyTags: '태그 복사',
+        auditHeading: '소셜 채널 성장 진단기',
+        auditSubheading: '채널 핸들 또는 URL을 입력하여 플랫폼별 알고리즘 체크리스트를 확인하세요.',
+        btnGenAudit: '성장 전략 생성',
+        auditPrefix: '진단:',
+        auditBadge: '최적화됨',
+        auditBp: '알고리즘 청사진',
+        auditSched: '업로드 스케줄',
+        hooksHeading: '고유지율 비디오 후크 모음',
+        catAll: '전체',
+        catCuriosity: '호기심',
+        catStory: '스토리텔링',
+        catControversial: '논쟁형',
+        catEducational: '교육형',
+        draftsHeading: '저장된 로컬 초안',
+        btnClearDrafts: '전체 삭제',
+        noDrafts: '저장된 초안이 없습니다.',
+        copy: '복사',
+        delete: '삭제',
+        saveAsDraft: '초안으로 저장'
+      }
+    };
+
+    function changeLanguage(lang) {
+      if (!i18n[lang]) lang = 'en';
+      currentLang = lang;
+      try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch (e) {}
+      document.documentElement.lang = lang;
+
+      const t = i18n[lang];
+      const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.innerText = txt; };
+
+      setTxt('header-subtitle', t.headerSubtitle);
+      setTxt('btn-icon-text', t.btnIcon);
+      setTxt('btn-backup-text', t.btnBackup);
+      setTxt('nav-motion', t.navMotion);
+      setTxt('nav-songwriter', t.navSongwriter);
+      setTxt('nav-story', t.navStory);
+      setTxt('nav-thumbnail', t.navThumbnail);
+      setTxt('nav-seo', t.navSeo);
+      setTxt('nav-audit', t.navAudit);
+      setTxt('nav-hooks', t.navHooks);
+      setTxt('nav-drafts', t.navDrafts);
+
+      setTxt('motion-heading', t.motionHeading);
+      setTxt('motion-subheading', t.motionSubheading);
+      setTxt('mode-mv-label', t.modeMv);
+      setTxt('mode-movie-label', t.modeMovie);
+      setTxt('mv-audio-label', t.mvAudioLabel);
+      setTxt('motion-style-label', t.styleLabel);
+      setTxt('motion-camera-label', t.cameraLabel);
+      setTxt('motion-ratio-label', t.ratioLabel);
+      setTxt('btn-generate-motion', t.btnGenMotion);
+      setTxt('motion-output-header', t.outputHeader);
+      setTxt('btn-copy-all-prompts', t.btnCopyAll);
+      setTxt('btn-save-motion-draft', t.btnSaveDraft);
+
+      // Refresh mode-dependent labels in selected language
+      setTxt('motion-title-label', motionMode === 'mv' ? t.titleLabelMv : t.titleLabelMovie);
+      setTxt('motion-input-label', motionMode === 'mv' ? t.inputLabelMv : t.inputLabelMovie);
+      setTxt('sample-motion-btn', motionMode === 'mv' ? t.sampleBtnMv : t.sampleBtnMovie);
+
+      setTxt('song-heading', t.songHeading);
+      setTxt('song-subheading', t.songSubheading);
+      setTxt('song-theme-label', t.songThemeLabel);
+      setTxt('song-genre-label', t.songGenreLabel);
+      setTxt('btn-generate-song', t.btnGenSong);
+      setTxt('song-output-label', t.songOutputLabel);
+      setTxt('btn-send-mv', t.btnSendMv);
+
+      setTxt('story-heading', t.storyHeading);
+      setTxt('story-subheading', t.storySubheading);
+      setTxt('story-topic-label', t.storyTopicLabel);
+      setTxt('story-genre-label', t.storyGenreLabel);
+      setTxt('btn-generate-story', t.btnGenStory);
+      setTxt('story-output-label', t.storyOutputLabel);
+      setTxt('btn-send-movie', t.btnSendMovie);
+
+      setTxt('thumb-heading', t.thumbHeading);
+      setTxt('thumb-subheading', t.thumbSubheading);
+      setTxt('thumb-main-label', t.thumbMainLabel);
+      setTxt('thumb-sub-label', t.thumbSubLabel);
+      setTxt('thumb-theme-label', t.thumbThemeLabel);
+      setTxt('thumb-badge-label', t.thumbBadgeLabel);
+      setTxt('btn-dl-jpeg', t.btnDlJpeg);
+      setTxt('btn-dl-png', t.btnDlPng);
+
+      setTxt('seo-heading', t.seoHeading);
+      setTxt('seo-subheading', t.seoSubheading);
+      setTxt('btn-generate-seo', t.btnGenSeo);
+      setTxt('lbl-seo-vol', t.seoVol);
+      setTxt('lbl-seo-comp', t.seoComp);
+      setTxt('lbl-seo-score', t.seoScore);
+      setTxt('lbl-seo-titles', t.seoTitles);
+      setTxt('lbl-seo-desc', t.seoDesc);
+      setTxt('lbl-seo-tags', t.seoTags);
+      setTxt('btn-copy-tags', t.btnCopyTags);
+
+      setTxt('audit-heading', t.auditHeading);
+      setTxt('audit-subheading', t.auditSubheading);
+      setTxt('btn-generate-audit', t.btnGenAudit);
+      setTxt('lbl-audit-prefix', t.auditPrefix);
+      setTxt('lbl-audit-badge', t.auditBadge);
+      setTxt('lbl-audit-bp', t.auditBp);
+      setTxt('lbl-audit-sched', t.auditSched);
+
+      setTxt('hooks-heading', t.hooksHeading);
+      setTxt('cat-all', t.catAll);
+      setTxt('cat-curiosity', t.catCuriosity);
+      setTxt('cat-story', t.catStory);
+      setTxt('cat-controversial', t.catControversial);
+      setTxt('cat-educational', t.catEducational);
+
+      setTxt('drafts-heading', t.draftsHeading);
+      setTxt('btn-clear-drafts', t.btnClearDrafts);
+
+      document.querySelectorAll('.lbl-copy').forEach(el => { el.innerText = t.copy; });
+      document.querySelectorAll('.lbl-save-draft').forEach(el => { el.innerText = t.saveAsDraft; });
+
+      renderHooks(currentFilter);
+      renderDrafts();
+    }
 
     const hooksData = [
       { category: 'curiosity', text: 'If you are doing [topic], you are probably doing it wrong.' },
@@ -634,6 +1156,7 @@
     // --- MOVIE & MUSIC VIDEO STUDIO LOGIC (MOBILE TOUCH & CLICK BULLETPROOF) ---
     function setMotionMode(mode) {
       motionMode = mode;
+      const t = i18n[currentLang] || i18n.en;
       const mvBtn = document.getElementById('mode-btn-mv');
       const movieBtn = document.getElementById('mode-btn-movie');
       const audioBox = document.getElementById('mv-audio-box');
@@ -649,22 +1172,22 @@
         mvBtn.className = 'flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition cursor-pointer shadow';
         movieBtn.className = 'flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs font-semibold text-gray-400 hover:text-white transition cursor-pointer';
         if (audioBox) audioBox.classList.remove('hidden');
-        if (titleLabel) titleLabel.innerText = 'Song / Track Name';
+        if (titleLabel) titleLabel.innerText = t.titleLabelMv;
         if (titleInput) titleInput.placeholder = 'e.g. Midnight Neon Dreams';
-        if (inputLabel) inputLabel.innerText = 'Paste Song Lyrics (Each line or stanza generates a synced Music Video prompt)';
+        if (inputLabel) inputLabel.innerText = t.inputLabelMv;
         if (scriptInput) scriptInput.placeholder = 'Paste your song lyrics (Verse 1, Chorus...) here...';
-        if (sampleBtn) sampleBtn.innerText = 'Insert Sample Lyrics';
-        showToast('Switched to Music Video Mode');
+        if (sampleBtn) sampleBtn.innerText = t.sampleBtnMv;
+        showToast(t.modeMv);
       } else {
         movieBtn.className = 'flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition cursor-pointer shadow';
         mvBtn.className = 'flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs font-semibold text-gray-400 hover:text-white transition cursor-pointer';
         if (audioBox) audioBox.classList.add('hidden');
-        if (titleLabel) titleLabel.innerText = 'Movie / Film Title';
+        if (titleLabel) titleLabel.innerText = t.titleLabelMovie;
         if (titleInput) titleInput.placeholder = 'e.g. Shadows of Destiny';
-        if (inputLabel) inputLabel.innerText = 'Paste Movie Storyline or Scene Beats (Each line generates a cinematic scene prompt)';
+        if (inputLabel) inputLabel.innerText = t.inputLabelMovie;
         if (scriptInput) scriptInput.placeholder = 'Paste your movie scenes or action beats (Act 1, Scene 1...) here...';
-        if (sampleBtn) sampleBtn.innerText = 'Insert Sample Movie Script';
-        showToast('Switched to AI Movie Mode');
+        if (sampleBtn) sampleBtn.innerText = t.sampleBtnMovie;
+        showToast(t.modeMovie);
       }
     }
 
@@ -698,7 +1221,7 @@
         document.getElementById('motion-script-input').value =
           '[Verse 1]\nNeon reflections on the midnight rain, driving through the city with a dream in my veins\n' +
           'Every late night coding under fluorescent glow, building an empire that the world don’t know\n' +
-          '[Chorus]\nWe rise up from the shadows into golden light, turning every struggle into power tonight!';
+          '[Chorus]\nWe rise up higher, lighting up the sky, turning every struggle into power tonight!';
         showToast('Sample lyrics inserted!');
       } else {
         document.getElementById('motion-title').value = 'Shadows of Destiny';
@@ -948,6 +1471,7 @@
     function runSeoAnalysis() {
       const keyword = document.getElementById('seo-keyword-input').value.trim();
       if (!keyword) { showToast('Please enter a target keyword.'); return; }
+      const t = i18n[currentLang] || i18n.en;
 
       document.getElementById('seo-results-area').classList.remove('hidden');
       const titlesList = document.getElementById('seo-titles-list');
@@ -958,17 +1482,17 @@
         keyword + ' — Full Cinematic Premiere (2026)'
       ];
 
-      generatedTitles.forEach(t => {
+      generatedTitles.forEach(titleText => {
         const div = document.createElement('div');
         div.className = 'bg-slate-950 border border-slate-800 p-3 rounded-xl flex justify-between items-center gap-3';
         const span = document.createElement('span');
         span.className = 'text-xs text-gray-200 font-medium';
-        span.innerText = t;
+        span.innerText = titleText;
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'px-3 py-1.5 bg-slate-800 hover:bg-indigo-600 text-gray-300 hover:text-white rounded-lg text-xs shrink-0 transition';
-        btn.innerText = 'Copy';
-        btn.onclick = () => copyText(t);
+        btn.innerText = t.copy;
+        btn.onclick = () => copyText(titleText);
         div.appendChild(span);
         div.appendChild(btn);
         titlesList.appendChild(div);
@@ -1010,6 +1534,7 @@
 
     function renderHooks(filter = currentFilter) {
       currentFilter = filter;
+      const t = i18n[currentLang] || i18n.en;
       const searchVal = (document.getElementById('hook-search').value || '').toLowerCase();
       const container = document.getElementById('hooks-container');
       container.innerHTML = '';
@@ -1026,7 +1551,7 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'px-3 py-1.5 bg-slate-800 text-gray-300 hover:text-white hover:bg-indigo-600 rounded-lg text-xs font-medium shrink-0 transition';
-        btn.innerText = 'Copy';
+        btn.innerText = t.copy;
         btn.onclick = () => copyText(h.text);
         card.appendChild(p);
         card.appendChild(btn);
@@ -1048,9 +1573,10 @@
     function renderDrafts() {
       const list = document.getElementById('drafts-list');
       if (!list) return;
+      const t = i18n[currentLang] || i18n.en;
       list.innerHTML = '';
       if (drafts.length === 0) {
-        list.innerHTML = '<p class="text-xs text-gray-500 italic text-center py-6">No saved drafts yet.</p>';
+        list.innerHTML = '<p class="text-xs text-gray-500 italic text-center py-6">' + t.noDrafts + '</p>';
         return;
       }
       drafts.forEach(d => {
@@ -1073,13 +1599,13 @@
         const copyBtn = document.createElement('button');
         copyBtn.type = 'button';
         copyBtn.className = 'px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-gray-200 text-xs rounded-lg transition';
-        copyBtn.innerText = 'Copy';
+        copyBtn.innerText = t.copy;
         copyBtn.onclick = () => copyText(d.content);
 
         const delBtn = document.createElement('button');
         delBtn.type = 'button';
         delBtn.className = 'px-3 py-1.5 bg-red-900/30 text-red-400 hover:bg-red-900/50 text-xs rounded-lg transition';
-        delBtn.innerText = 'Delete';
+        delBtn.innerText = t.delete;
         delBtn.onclick = () => deleteDraft(d.id);
 
         actions.appendChild(copyBtn);
@@ -1128,6 +1654,16 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      try {
+        const savedLang = localStorage.getItem(LANG_STORAGE_KEY);
+        if (savedLang && i18n[savedLang]) {
+          currentLang = savedLang;
+          const langSelect = document.getElementById('lang-select');
+          if (langSelect) langSelect.value = savedLang;
+        }
+      } catch (e) {}
+
+      changeLanguage(currentLang);
       renderHooks();
       saveDraftsStorage();
 
